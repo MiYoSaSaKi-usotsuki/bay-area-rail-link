@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 508" width="1080" height="508" role="img">
+<title>Rail network and room architecture</title>
+<rect width="1080" height="508" rx="22" fill="#f3f6f8"/>
+<text x="30" y="43" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#9e381d">NETWORK  /  LOCAL SYSTEM</text>
+<text x="30" y="79" font-family="Segoe UI,Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="0" fill="#12293c">One rule engine, two execution paths</text>
+<rect x="30" y="106" width="306" height="152" rx="13" fill="#fff" stroke="#d3dfe5"/>
+<text x="49" y="136" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.6" fill="#9e381d">01  /  INPUT</text>
+<text x="49" y="171" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="0" fill="#12293c">Station catalog</text>
+<text x="49" y="205" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#476074">Stable IDs and service tags</text>
+<text x="49" y="230" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#476074">City, year and review status</text>
+<rect x="387" y="106" width="306" height="152" rx="13" fill="#12293c" stroke="#d3dfe5"/>
+<text x="406" y="136" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.6" fill="#ff9770">02  /  RULES</text>
+<text x="406" y="171" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="0" fill="#fff">TypeScript engine</text>
+<text x="406" y="205" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#dceaf1">Resolve effective services</text>
+<text x="406" y="230" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#dceaf1">Validate and apply actions</text>
+<rect x="744" y="106" width="306" height="152" rx="13" fill="#fff" stroke="#d3dfe5"/>
+<text x="763" y="136" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.6" fill="#9e381d">03  /  PRACTICE</text>
+<text x="763" y="171" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="0" fill="#12293c">Local session</text>
+<text x="763" y="205" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#476074">Browser state and bot turns</text>
+<text x="763" y="230" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#476074">Project the player’s view</text>
+<rect x="30" y="326" width="306" height="152" rx="13" fill="#fff" stroke="#d3dfe5"/>
+<text x="49" y="356" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.6" fill="#9e381d">06  /  STORAGE</text>
+<text x="49" y="391" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="0" fill="#12293c">SQLite</text>
+<text x="49" y="425" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#476074">Save by room and revision</text>
+<text x="49" y="450" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#476074">Persist state across refreshes</text>
+<rect x="387" y="326" width="306" height="152" rx="13" fill="#fff" stroke="#d3dfe5"/>
+<text x="406" y="356" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.6" fill="#9e381d">05  /  NETWORK</text>
+<text x="406" y="391" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="0" fill="#12293c">Node.js room service</text>
+<text x="406" y="425" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#476074">Check seat and revision</text>
+<text x="406" y="450" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#476074">Apply rules and filter views</text>
+<rect x="744" y="326" width="306" height="152" rx="13" fill="#fff" stroke="#d3dfe5"/>
+<text x="763" y="356" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="1.6" fill="#9e381d">04  /  INTERFACE</text>
+<text x="763" y="391" font-family="Segoe UI,Arial,sans-serif" font-size="23" font-weight="700" letter-spacing="0" fill="#12293c">React table</text>
+<text x="763" y="425" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#476074">Display legal choices</text>
+<text x="763" y="450" font-family="Segoe UI,Arial,sans-serif" font-size="17" font-weight="400" letter-spacing="0" fill="#476074">Send taps and drag actions</text>
+<path d="M336 182H385 m-8 -6 8 6 -8 6 M693 182H742 m-8 -6 8 6 -8 6" fill="none" stroke="#9e381d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M387 402H338 m8 -6 -8 6 8 6" fill="none" stroke="#9e381d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M897 258V324 m-6 -8 6 8 6 -8" fill="none" stroke="#9e381d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M540 258V324 m-6 -8 6 8 6 -8" fill="none" stroke="#9e381d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M744 402H695 m8 -6 -8 6 8 6 M734 396l8 6 -8 6 M346 396l-8 6 8 6 M377 396l8 6 -8 6 M534 268l6 -8 6 8 M891 268l6 -8 6 8" fill="none" stroke="#9e381d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="554" y="298" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" letter-spacing="0" fill="#9e381d">Same rules</text>
+<text x="909" y="298" font-family="Segoe UI,Arial,sans-serif" font-size="16" font-weight="600" letter-spacing="0" fill="#9e381d">Local</text>
+<text x="698" y="385" font-family="Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="0" fill="#9e381d">HTTP</text>
+</svg>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>When does a connection disappear?</title><style>:root{--accent:#9e381d}*{box-sizing:border-box}body{margin:0;font:17px/1.55 system-ui,sans-serif;color:#142b3d;background:#f3f6f8}main{max-width:960px;margin:auto;padding:clamp(18px,5vw,58px) 22px}header,section{margin-bottom:24px}small,b{font-weight:700;color:var(--accent)}small{letter-spacing:.13em;font-size:13px}h1{font-size:clamp(29px,5vw,48px);line-height:1.14;letter-spacing:-.035em;margin:14px 0}h2{font-size:21px;margin:0 0 12px}p{margin:6px 0 18px}section{padding:clamp(16px,3vw,28px);background:white;border-radius:15px;border:1px solid #d7e1e8}button{font:inherit;font-weight:600;cursor:pointer;color:inherit;background:white;border:1px solid #9cafbb;padding:9px 16px;border-radius:8px}button[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}button:focus-visible{outline:3px solid #1177cc;outline-offset:3px}.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}footer{color:#41586b;font-size:15px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:11px 5px;border-bottom:1px solid #dae4ea}th{font-size:14px;color:#435b6c}#count{font-size:24px}svg{width:100%;max-height:275px;display:block;margin:16px auto}#facts{padding:0;list-style:none}li{padding:13px 0;border-bottom:1px solid #dae4ea}li b{display:block;font-size:14px}code{font-size:16px}a{color:var(--accent)}</style></head>
+<body><main><header><small>BAY AREA RAIL LINK &nbsp; / &nbsp; SYNTHETIC EXAMPLE</small>
+<h1>When does a connection disappear?</h1><p>Five fictional stations share three service labels. Change one operating rule and watch which pairs still share a service.</p></header><noscript>Enable local JavaScript to explore this example.</noscript>
+<section><h2>Choose a service rule</h2><div class="controls" id="modes"><button>Baseline</button><button>Express skip</button><button>Through service</button></div>
+<p id="why"></p><svg viewBox="0 0 620 230" role="img" aria-label="Stations linked by shared effective services. The table below lists all links."></svg>
+<b id="count" aria-live="polite"></b><table><thead><tr><th>Station pair</th><th>Shared service</th></tr></thead><tbody></tbody></table></section><footer>A line between two circles means they share a label. The drawing has no geographic scale. This example omits turn restrictions, activities and player hands.</footer></main>
+<script>
+const names=['A','B','C','D','E'], xy=[[62,60],[205,158],[402,158],[205,60],[556,60]]
+const controls=[...document.querySelectorAll('button')]
+function update(i){
+  const tags=[['R'],['R','S'],['S'],['R'],['T']]
+  if(i===1)tags[1]=['S']
+  if(i===2)tags[4]=['S']
+  controls.forEach((b,n)=>b.setAttribute('aria-pressed',i===n))
+  document.querySelector('#why').textContent=['B belongs to R and S. E has its own service T.','R skips B. B keeps S, so it can still connect to C.','T operates as S. E gains connections to both B and C.'][i]
+  const links=[],rows=[]
+  for(let a=0;a<tags.length;a++){
+    for(let b=a+1;b<tags.length;b++){
+      const shared=tags[a].filter(t=>tags[b].includes(t))
+      if(!shared.length)continue
+      const [x,y]=xy[a], [u,v]=xy[b]
+      const color=shared[0]==='R'?'#b04422':'#147592'
+      links.push(`<line x1="${x}" x2="${u}" y1="${y}" y2="${v}" stroke="${color}" stroke-width="5"/>`)
+      rows.push(`<tr><td>${names[a]} – ${names[b]}</td><td>${shared.join(', ')}</td></tr>`)
+    }
+  }
+  const nodes=xy.map(([x,y],n)=>`<g transform="translate(${x},${y})" text-anchor="middle"><circle r="25" fill="#142b3d"/><text y="8" fill="white" font-size="23" font-weight="700">${names[n]}</text><text y="${y<100?-34:51}" font-size="21" fill="#142b3d">${tags[n].join(' + ')}</text></g>`)
+  document.querySelector('svg').innerHTML=links.join('')+nodes.join('')
+  document.querySelector('tbody').innerHTML=rows.join('')
+  document.querySelector('#count').textContent=rows.length+' of 10 pairs connected'
+}
+controls.forEach((b,i)=>b.onclick=()=>update(i))
+update(0)
+</script></body></html>
